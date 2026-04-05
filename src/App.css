@@ -1,0 +1,240 @@
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.panel {
+  width: min(1060px, 100%);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #d7d9e2;
+  border-radius: 24px;
+  box-shadow: 0 20px 55px rgba(25, 45, 76, 0.14);
+  backdrop-filter: blur(8px);
+  padding: 28px;
+}
+
+.panel-header h1 {
+  margin: 0;
+  color: #061023;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.panel-header p {
+  margin: 10px 0 0;
+  color: #4e5c73;
+}
+
+.controls {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #10203b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.controls select {
+  border: 1px solid #bec7d8;
+  border-radius: 12px;
+  padding: 9px 10px;
+  min-width: 130px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: #061023;
+  background: #f8fbff;
+}
+
+.controls select:focus {
+  border-color: #1f67ff;
+  outline: 3px solid rgba(31, 103, 255, 0.16);
+}
+
+.planner-form {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.planner-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #10203b;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.planner-form input {
+  border: 1px solid #bec7d8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #061023;
+  background: #f8fbff;
+}
+
+.planner-form input:focus {
+  border-color: #1f67ff;
+  outline: 3px solid rgba(31, 103, 255, 0.16);
+}
+
+.planner-form button {
+  grid-column: 1 / -1;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1f67ff, #0aa7ff);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.planner-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(23, 92, 255, 0.28);
+}
+
+.result {
+  margin-top: 22px;
+  border: 1px dashed #c5ccdc;
+  border-radius: 18px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.result h2 {
+  margin: 0;
+  color: #072a78;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.result p {
+  margin: 8px 0 0;
+  color: #4e5c73;
+}
+
+.chart-wrap {
+  margin-top: 28px;
+  border: 1px solid #d3d9e6;
+  border-radius: 14px;
+  padding: 12px 10px 10px;
+  background: #ffffff;
+}
+
+.chart-wrap h3 {
+  margin: 0 0 8px;
+  color: #10203b;
+  font-size: 1rem;
+}
+
+.interactive-chart {
+  width: 100%;
+  height: 380px;
+}
+
+.interactive-chart .recharts-wrapper {
+  font-size: 12px;
+}
+
+.interactive-chart .recharts-tooltip-item-name,
+.interactive-chart .recharts-tooltip-item-value,
+.interactive-chart .recharts-tooltip-label {
+  color: #10203b;
+}
+
+.interactive-chart .recharts-default-tooltip {
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid #d3d9e6 !important;
+  box-shadow: 0 8px 20px rgba(17, 34, 68, 0.12);
+  font-size: 12px;
+}
+
+.chart-legend {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  color: #344258;
+  font-size: 0.92rem;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.legend-actual {
+  background: #1d66ff;
+}
+
+.legend-expected {
+  background: #0ea56f;
+}
+
+.legend-retirement {
+  background: #d14637;
+}
+
+.placeholder {
+  margin: 0;
+  color: #6b7691;
+}
+
+.error-text {
+  margin: 0;
+  color: #b0213f;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .panel {
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  .planner-form {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls select {
+    width: 100%;
+  }
+
+  .interactive-chart {
+    height: 300px;
+  }
+}
